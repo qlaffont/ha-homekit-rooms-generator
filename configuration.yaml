@@ -1,0 +1,289 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 192.168.1.174
+    - 192.168.1.0/24
+
+google_assistant:
+  project_id: homeassistant-91721
+  service_account: !include SERVICE_ACCOUNT.JSON
+  report_state: true
+  exposed_domains:
+    - alarm_control_panel
+    - switch
+    - light
+    - sensor
+    - script
+    - cover
+  entity_config:
+    switch.somfy_home_alarm_siren:
+      expose: false
+    switch.sirene_exterieur_sound_enabled:
+      expose: false
+    switch.fenetre_bureau_night_mode_enabled:
+      expose: false
+    switch.fenetre_bureau_prealarm_enabled:
+      expose: false
+    switch.fenetre_chambre_ami_night_mode_enabled:
+      expose: false
+    switch.fenetre_chambre_ami_prealarm_enabled:
+      expose: false
+    switch.fenetre_chambre_enfant_night_mode_enabled:
+      expose: false
+    switch.fenetre_chambre_enfant_prealarm_enabled:
+      expose: false
+    switch.fenetre_chambre_parentale_night_mode_enabled:
+      expose: false
+    switch.fenetre_chambre_parentale_prealarm_enabled:
+      expose: false
+    switch.fenetre_entree_night_mode_enabled:
+      expose: false
+    switch.fenetre_entree_prealarm_enabled:
+      expose: false
+    switch.porte_coulissante_salon_night_mode_enabled:
+      expose: false
+    switch.porte_coulissante_salon_prealarm_enabled:
+      expose: false
+    switch.porte_entree_night_mode_enabled:
+      expose: false
+    switch.porte_entree_prealarm_enabled:
+      expose: false
+    switch.porte_rideau_garage_night_mode_enabled:
+      expose: false
+    switch.porte_rideau_garage_prealarm_enabled:
+      expose: false
+    switch.sirene_exterieur_auto_protect_enabled:
+      expose: false
+    switch.sirene_exterieur_light_enabled:
+      expose: false
+    sensor.sirene_exterieur_temperature:
+      expose: false
+    switch.l10s_pro_gen_2_auto_drying:
+      expose: false
+    switch.l10s_pro_gen_2_auto_dust_collecting:
+      expose: false
+    switch.l10s_pro_gen_2_cleaning_sequence:
+      expose: false
+    switch.l10s_pro_gen_2_customized_cleaning:
+      expose: false
+    switch.l10s_pro_gen_2_self_clean_by_zone:
+      expose: false
+    switch.l10s_pro_gen_2_self_clean:
+      expose: false
+    switch.detecteur_mouv_salon_auto_protect_enabled:
+      expose: false
+    switch.detecteur_mouv_salon_prealarm_enabled:
+      expose: false
+    switch.detecteur_mouv_salon_night_mode_enabled:
+      expose: false
+    switch.detecteur_mouv_salon_light_enabled:
+      expose: false
+    sensor.detecteur_mouv_salon_temperature:
+      expose: false
+    switch.badge_double_enabled:
+      expose: false
+
+# Create for each rooms an homekit (Name + Port different)
+# Add light (Lumieres) + cover (Porte de garage) + alarm_control_panel (Alarme) + switch (Interrupteur) + script (Script) + sensor (Temp + Humidity)
+homekit:
+  - name: HomeKit Bureau
+    port: 21064
+    filter:
+      include_entities:
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_sensor_protocol
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_signal_strength
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_config_overtemp_type
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_energy
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_power
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_current
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_voltage
+        - sensor.smart_plug_2102082967590851805448e1e94c54e6_energy_estimate
+        - switch.smart_plug_2102082967590851805448e1e94c54e6_outlet
+        - sensor.hue_bridge_connectivite_zigbee
+        - sensor.ewelink_th01_rssi_2
+        - sensor.ewelink_th01_lqi_2
+        - sensor.temp_bureau_batterie_2
+        - sensor.temp_bureau_humidite_2
+        - sensor.temp_bureau_temperature_2
+        - sensor.hue_white_lamp_1_connectivite_zigbee
+        - light.hue_white_lamp_1
+        - light.bureau
+        - sensor.move_2_batterie
+        - sensor.lampe_bureau_consumption
+        - sensor.canon_ts3300_series_temps_de_fonctionnement
+        - sensor.canon_ts3300_series_black
+        - sensor.canon_ts3300_series_color
+        - sensor.canon_ts3300_series
+  - name: HomeKit All House
+    port: 21065
+    filter:
+      include_entities:
+        - alarm_control_panel.somfy_home_alarm_maison
+        - script.demarrer_nettoyage_rdc
+        - script.demarrer_nettoyage_etage
+        - script.eteindre_les_lumieres
+        - script.game_demarrer_quentin
+        - script.game_demarrer_mathilde
+  - name: HomeKit Chambre Parentale
+    port: 21066
+    filter:
+      include_entities:
+        - sensor.ewelink_th01_batterie
+        - sensor.ewelink_th01_temperature
+        - sensor.ewelink_th01_rssi
+        - sensor.ewelink_th01_lqi
+        - sensor.ewelink_th01_humidite
+        - sensor.hue_filament_bulb_1_connectivite_zigbee
+        - light.hue_filament_bulb_1
+        - light.chambre_parentale
+        - sensor.hue_ambiance_lamp_1_connectivite_zigbee
+        - light.hue_ambiance_lamp_1
+        - sensor.sonoff_snzb_02d_rssi_2
+        - sensor.sonoff_snzb_02d_lqi_2
+        - sensor.temp_chambre_parentale_digitale_batterie_2
+        - sensor.temp_chambre_parentale_digitale_humidite_2
+        - sensor.temp_chambre_parentale_digitale_temperature_2
+  - name: HomeKit Salon
+    port: 21067
+    filter:
+      include_entities:
+        - sensor.sonoff_snzb_02d_batterie
+        - sensor.sonoff_snzb_02d_temperature
+        - sensor.sonoff_snzb_02d_rssi
+        - sensor.sonoff_snzb_02d_lqi
+        - sensor.sonoff_snzb_02d_humidite
+        - light.salon
+        - sensor.hue_ambiance_lamp_1_connectivite_zigbee_8
+        - light.hue_ambiance_lamp_1_8
+        - sensor.hue_filament_bulb_1_connectivite_zigbee_2
+        - light.hue_filament_bulb_1_2
+        - sensor.hue_filament_bulb_1_connectivite_zigbee_3
+        - light.hue_filament_bulb_1_3
+        - sensor.hue_filament_bulb_2_connectivite_zigbee
+        - light.hue_filament_bulb_2
+        - sensor.hue_filament_bulb_3_connectivite_zigbee
+        - light.hue_filament_bulb_3
+        - light.table_du_salon
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_sensor_protocol
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_config_overtemp_type
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_energy_estimate
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_current
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_power
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_voltage
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_energy
+        - switch.smart_plug_2102089870339051805448e1e94c5ee5_outlet
+        - sensor.smart_plug_2102089870339051805448e1e94c5ee5_signal_strength
+        - sensor.sapin_consumption
+        - sensor.hue_ambiance_lamp_1_connectivite_zigbee_4
+        - light.hue_ambiance_lamp_1_4
+  - name: HomeKit Dressing
+    port: 21068
+    filter:
+      include_entities:
+        - sensor.hue_white_lamp_2_connectivite_zigbee
+        - light.hue_white_lamp_2
+        - light.dressing
+        - sensor.ewelink_snzb_02p_rssi_2
+        - sensor.ewelink_snzb_02p_lqi_2
+        - sensor.temp_dressing_batterie
+        - sensor.temp_dressing_humidite
+        - sensor.temp_dressing_temperature
+        - sensor.hue_filament_bulb_1_connectivite_zigbee_4
+        - light.hue_filament_bulb_1_4
+  - name: HomeKit Chambre bébé
+    port: 21069
+    filter:
+      include_entities:
+        - sensor.hue_ambiance_lamp_1_connectivite_zigbee_2
+        - light.hue_ambiance_lamp_1_2
+        - light.chambre_bebe
+        - sensor.ewelink_snzb_02p_rssi
+        - sensor.ewelink_snzb_02p_lqi
+        - sensor.temp_chambre_bebe_batterie
+        - sensor.temp_chambre_bebe_humidite
+        - sensor.temp_chambre_bebe_temperature
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_sensor_protocol
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_config_overtemp_type
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_energy_estimate
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_current
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_power
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_voltage
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_energy
+        - switch.smart_plug_2102087413100251805448e1e94c5ca6_outlet
+        - sensor.smart_plug_2102087413100251805448e1e94c5ca6_signal_strength
+        - sensor.lampe_chambre_bebe_consumption
+  - name: HomeKit Salle de bain
+    port: 21070
+    filter:
+      include_entities:
+        - sensor.hue_ambiance_lamp_1_connectivite_zigbee_3
+        - light.hue_ambiance_lamp_1_3
+        - light.salle_de_bain
+        - sensor.sonoff_snzb_02d_rssi_3
+        - sensor.sonoff_snzb_02d_lqi_3
+        - sensor.temperature_sdb_batterie_2
+        - sensor.temperature_sdb_humidite_2
+        - sensor.temperature_sdb_temperature_2
+  - name: HomeKit WC
+    port: 21071
+    filter:
+      include_entities:
+        - sensor.hue_ambiance_lamp_1_connectivite_zigbee_7
+        - light.hue_ambiance_lamp_1_7
+        - light.wc
+  - name: HomeKit Cuisine
+    port: 21072
+    filter:
+      include_entities:
+        - sensor.hue_ambiance_spot_1_connectivite_zigbee
+        - light.hue_ambiance_spot_1
+        - sensor.hue_ambiance_spot_2_connectivite_zigbee
+        - light.hue_ambiance_spot_2
+        - sensor.hue_ambiance_spot_3_connectivite_zigbee
+        - light.hue_ambiance_spot_3
+        - light.cuisine
+        - light.spots_cuisine
+  - name: HomeKit Couloir
+    port: 21073
+    filter:
+      include_entities:
+        - sensor.sonoff_1002141ee4_rssi
+        - sensor.sonoff_1002141ee4_action
+        - switch.sonoff_1002141ee4_1
+        - switch.sonoff_1002141ee4_led
+        - switch.sonoff_1002141ee4_detach
+  - name: HomeKit Escalier
+    port: 21074
+    filter:
+      include_entities:
+        - sensor.hue_ambiance_candle_1_connectivite_zigbee
+        - light.hue_ambiance_candle_1
+        - light.escalier
+  - name: HomeKit Garage
+    port: 21075
+    filter:
+      include_entities:
+        - sensor.detecteur_de_fumee_force_du_signal
+        - sensor.detecteur_de_fumee_ssid
+        - sensor.detecteur_de_fumee_software_version
+        - sensor.detecteur_de_fumee_ip_address
+        - sensor.detecteur_de_fumee_batterie
+        - light.connectivity_kit_ledbox
+        - cover.porte_garage_cover
+
+switch:
+  - platform: wake_on_lan
+    mac: 18:C0:4D:2A:00:7B
+    name: "PC Quentin"
+    host: 192.168.1.109
